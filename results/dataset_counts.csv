@@ -1,0 +1,13 @@
+split,country,D00,D10,D20,D40
+test,China_MotorBike,117,164,105,23
+test,Czech,74,50,8,21
+test,India,87,10,149,318
+test,United_States,97,152,113,14
+train,China_MotorBike,405,689,420,66
+train,Czech,460,299,131,137
+train,India,453,46,593,1489
+train,United_States,432,716,606,56
+val,China_MotorBike,103,163,111,14
+val,Czech,91,50,22,18
+val,India,85,12,129,334
+val,United_States,96,149,113,10

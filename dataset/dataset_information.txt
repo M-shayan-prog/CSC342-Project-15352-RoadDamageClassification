@@ -1,0 +1,31 @@
+DATASET INFORMATION
+===================
+
+Name      : RDD2022 - The multi-national Road Damage Dataset released through CRDDC'2022
+Authors   : Deeksha Arya, Hiroya Maeda, Sanjay Kumar Ghosh, Durga Toshniwal, Yoshihide Sekimoto
+Project   : https://github.com/sekilab/RoadDamageDetector  (link given in the project allocation sheet)
+Download  : https://doi.org/10.6084/m9.figshare.21431547  (official FigShare copy)
+Paper     : Arya et al. (2024), Geoscience Data Journal 11(4), 846-862
+
+The download links on the GitHub page returned "Access Denied" in December 2026,
+so this project uses the authors' FigShare copy.
+
+Countries used : China (motorbike images), Czech Republic, India, United States
+Annotations    : Pascal VOC XML files with one bounding box per damaged area
+
+Classes (target variable)
+  D00  Longitudinal crack
+  D10  Transverse crack
+  D20  Alligator crack
+  D40  Pothole
+Boxes with any other label, such as "Repair", are not used.
+
+The images are not stored in this repository because of their size.
+
+HOW TO GET THE DATA
+  1. python src/download_data.py --out data/raw
+     Downloads the four countries (about 1.4 GB), checks them and extracts them.
+  2. python src/prepare_data.py --raw data/raw --out data/crops
+     Cuts out the annotated regions and makes the training, validation and test sets.
+
+The images in samples/ are crops from the test set, included for demonstration.
