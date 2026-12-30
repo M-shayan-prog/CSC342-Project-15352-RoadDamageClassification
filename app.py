@@ -103,7 +103,8 @@ def predict_tab():
             return
         best = int(np.argmax(probabilities))
         code, confidence = CLASS_CODES[best], float(probabilities[best])
-        st.metric("Predicted damage", CLASS_NAMES[best], f"{confidence:.1%} confidence", delta_color="off")
+        st.metric("Predicted damage", CLASS_NAMES[best])
+        st.write(f"Confidence: **{confidence:.1%}**")
         st.write(f"**{code}:** {DESCRIPTIONS[code]}")
         if confidence < LOW_CONFIDENCE:
             st.warning("The model is unsure. Try a tighter square around the damage or a clearer photo.")
