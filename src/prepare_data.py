@@ -70,7 +70,7 @@ def balance(boxes):
 
 
 def split(boxes):
-    """70/15/15 split. Neighbouring images always stay in the same split."""
+    """70/15/15 split. Blocks of consecutive images always stay in the same split."""
     folds = StratifiedGroupKFold(n_splits=20, shuffle=True, random_state=SEED)
     boxes["split"] = "train"
     for i, (_, index) in enumerate(folds.split(boxes, boxes["label"], boxes["group"])):

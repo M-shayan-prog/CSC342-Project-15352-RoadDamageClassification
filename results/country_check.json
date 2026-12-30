@@ -1,0 +1,6 @@
+{
+  "pothole_recall_india": 0.9057,
+  "pothole_recall_other_countries": 0.8448,
+  "accuracy_model": 0.8083,
+  "accuracy_country_only_rule": 0.4714
+}

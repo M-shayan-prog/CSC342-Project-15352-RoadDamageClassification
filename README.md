@@ -27,7 +27,7 @@ Inspecting roads by eye is slow and expensive. Sorting road photos by damage typ
 
 [RDD2022](https://doi.org/10.6084/m9.figshare.21431547) by Arya et al., from the [RoadDamageDetector](https://github.com/sekilab/RoadDamageDetector) project. This project uses the images from China (motorbike), the Czech Republic, India and the United States.
 
-The annotated regions were cropped into 10,000 images, 2,500 per class, and split 70/15/15 into training, validation and test sets. Neighbouring images always stay in the same split to prevent data leakage. See [dataset_information.txt](dataset/dataset_information.txt) for details.
+The annotated regions were cropped into 10,000 images, 2,500 per class, and split 70/15/15 into training, validation and test sets. Images are split in blocks of 20 consecutive numbers, so crops from one photo never end up in two splits. See [dataset_information.txt](dataset/dataset_information.txt) for details.
 
 ![Sample crops](results/sample_crops.png)
 
@@ -77,6 +77,7 @@ pip install -r requirements-train.txt
 python src/download_data.py --out data/raw
 python src/prepare_data.py --raw data/raw --out data/crops
 python src/train.py --data data/crops
+python src/analyze_countries.py --data data/crops
 ```
 
 The download is about 1.4 GB. The submitted fine-tuned model was trained with a limit of 13 minutes (`--stage finetune --max-minutes 13`).
