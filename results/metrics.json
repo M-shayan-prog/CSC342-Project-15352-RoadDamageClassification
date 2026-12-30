@@ -1,0 +1,257 @@
+{
+  "cnn": {
+    "report": {
+      "Longitudinal crack": {
+        "precision": 0.6318681318681318,
+        "recall": 0.30666666666666664,
+        "f1-score": 0.4129263913824057,
+        "support": 375.0
+      },
+      "Transverse crack": {
+        "precision": 0.5085034013605442,
+        "recall": 0.7952127659574468,
+        "f1-score": 0.6203319502074689,
+        "support": 376.0
+      },
+      "Alligator crack": {
+        "precision": 0.5972222222222222,
+        "recall": 0.5733333333333334,
+        "f1-score": 0.5850340136054422,
+        "support": 375.0
+      },
+      "Pothole": {
+        "precision": 0.8091397849462365,
+        "recall": 0.800531914893617,
+        "f1-score": 0.8048128342245989,
+        "support": 376.0
+      },
+      "accuracy": 0.6191744340878829,
+      "macro avg": {
+        "precision": 0.6366833850992837,
+        "recall": 0.618936170212766,
+        "f1-score": 0.605776297354979,
+        "support": 1502.0
+      },
+      "weighted avg": {
+        "precision": 0.6367128634056141,
+        "recall": 0.6191744340878829,
+        "f1-score": 0.605918502541212,
+        "support": 1502.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        115,
+        155,
+        59,
+        46
+      ],
+      [
+        27,
+        299,
+        46,
+        4
+      ],
+      [
+        18,
+        121,
+        215,
+        21
+      ],
+      [
+        22,
+        13,
+        40,
+        301
+      ]
+    ],
+    "accuracy_by_country": {
+      "China_MotorBike": {
+        "accuracy": 0.6136919315403423,
+        "crops": 409
+      },
+      "Czech": {
+        "accuracy": 0.673202614379085,
+        "crops": 153
+      },
+      "India": {
+        "accuracy": 0.7269503546099291,
+        "crops": 564
+      },
+      "United_States": {
+        "accuracy": 0.44148936170212766,
+        "crops": 376
+      }
+    }
+  },
+  "frozen": {
+    "report": {
+      "Longitudinal crack": {
+        "precision": 0.6941896024464832,
+        "recall": 0.6053333333333333,
+        "f1-score": 0.6467236467236467,
+        "support": 375.0
+      },
+      "Transverse crack": {
+        "precision": 0.6905311778290993,
+        "recall": 0.7952127659574468,
+        "f1-score": 0.7391841779975278,
+        "support": 376.0
+      },
+      "Alligator crack": {
+        "precision": 0.7215909090909091,
+        "recall": 0.6773333333333333,
+        "f1-score": 0.6987620357634112,
+        "support": 375.0
+      },
+      "Pothole": {
+        "precision": 0.8512820512820513,
+        "recall": 0.8829787234042553,
+        "f1-score": 0.8668407310704961,
+        "support": 376.0
+      },
+      "accuracy": 0.7403462050599201,
+      "macro avg": {
+        "precision": 0.7393984351621358,
+        "recall": 0.7402145390070922,
+        "f1-score": 0.7378776478887704,
+        "support": 1502.0
+      },
+      "weighted avg": {
+        "precision": 0.739440390128039,
+        "recall": 0.7403462050599201,
+        "f1-score": 0.737964378656607,
+        "support": 1502.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        227,
+        76,
+        43,
+        29
+      ],
+      [
+        33,
+        299,
+        35,
+        9
+      ],
+      [
+        49,
+        52,
+        254,
+        20
+      ],
+      [
+        18,
+        6,
+        20,
+        332
+      ]
+    ],
+    "accuracy_by_country": {
+      "China_MotorBike": {
+        "accuracy": 0.8068459657701712,
+        "crops": 409
+      },
+      "Czech": {
+        "accuracy": 0.7124183006535948,
+        "crops": 153
+      },
+      "India": {
+        "accuracy": 0.7836879432624113,
+        "crops": 564
+      },
+      "United_States": {
+        "accuracy": 0.6143617021276596,
+        "crops": 376
+      }
+    }
+  },
+  "finetune": {
+    "report": {
+      "Longitudinal crack": {
+        "precision": 0.7703488372093024,
+        "recall": 0.7066666666666667,
+        "f1-score": 0.7371349095966621,
+        "support": 375.0
+      },
+      "Transverse crack": {
+        "precision": 0.8201058201058201,
+        "recall": 0.824468085106383,
+        "f1-score": 0.8222811671087533,
+        "support": 376.0
+      },
+      "Alligator crack": {
+        "precision": 0.7568922305764411,
+        "recall": 0.8053333333333333,
+        "f1-score": 0.7803617571059431,
+        "support": 375.0
+      },
+      "Pothole": {
+        "precision": 0.884514435695538,
+        "recall": 0.8962765957446809,
+        "f1-score": 0.8903566710700133,
+        "support": 376.0
+      },
+      "accuracy": 0.8082556591211718,
+      "macro avg": {
+        "precision": 0.8079653308967755,
+        "recall": 0.8081861702127661,
+        "f1-score": 0.807533626220343,
+        "support": 1502.0
+      },
+      "weighted avg": {
+        "precision": 0.8080243785625595,
+        "recall": 0.8082556591211718,
+        "f1-score": 0.8075985866635773,
+        "support": 1502.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        265,
+        44,
+        43,
+        23
+      ],
+      [
+        27,
+        310,
+        34,
+        5
+      ],
+      [
+        36,
+        21,
+        302,
+        16
+      ],
+      [
+        16,
+        3,
+        20,
+        337
+      ]
+    ],
+    "accuracy_by_country": {
+      "China_MotorBike": {
+        "accuracy": 0.9168704156479217,
+        "crops": 409
+      },
+      "Czech": {
+        "accuracy": 0.7843137254901961,
+        "crops": 153
+      },
+      "India": {
+        "accuracy": 0.8120567375886525,
+        "crops": 564
+      },
+      "United_States": {
+        "accuracy": 0.6941489361702128,
+        "crops": 376
+      }
+    }
+  }
+}

@@ -99,7 +99,23 @@ def unfreeze_top(model):
 
 
 # ------------------------------------------------------------ training
-def train(stage, train_ds, val_ds):
+class TimeLimit(keras.callbacks.Callback):
+    """Stop after the epoch in which the time limit is reached."""
+
+    def __init__(self, minutes):
+        super().__init__()
+        self.minutes = minutes
+
+    def on_train_begin(self, logs=None):
+        self.start = time.time()
+
+    def on_epoch_end(self, epoch, logs=None):
+        if time.time() - self.start > self.minutes * 60:
+            print(f"Time limit of {self.minutes} minutes reached.", flush=True)
+            self.model.stop_training = True
+
+
+def train(stage, train_ds, val_ds, max_minutes=None):
     if stage == "cnn":
         model, rate, epochs = build_cnn(), 1e-3, 30
     elif stage == "frozen":
@@ -115,6 +131,8 @@ def train(stage, train_ds, val_ds):
         keras.callbacks.ReduceLROnPlateau(monitor="val_loss", factor=0.3, patience=2),
         keras.callbacks.EarlyStopping(monitor="val_loss", patience=5),
     ]
+    if max_minutes:
+        callbacks.append(TimeLimit(max_minutes))
     start = time.time()
     history = model.fit(train_ds, validation_data=val_ds, epochs=epochs, callbacks=callbacks, verbose=2)
     record = {
@@ -191,6 +209,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data/crops"))
     parser.add_argument("--stage", choices=[*STAGES, "evaluate", "all"], default="all")
+    parser.add_argument("--max-minutes", type=float, help="optional training time limit per model")
     args = parser.parse_args()
     MODELS.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
@@ -203,7 +222,7 @@ def main():
     for stage in stages:
         print(f"\n===== {STAGES[stage]} =====", flush=True)
         keras.utils.set_random_seed(SEED)
-        train(stage, train_ds, val_ds)
+        train(stage, train_ds, val_ds, args.max_minutes)
     if args.stage in ("evaluate", "all"):
         evaluate(args.data, table)
 
